@@ -1,7 +1,6 @@
 package com.sparta.spring_7_reactive.r2dbc.service;
 
 import com.sparta.spring_7_reactive.r2dbc.model.BeerDTO;
-import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
@@ -19,4 +18,10 @@ public interface BeerService {
     Mono<BeerDTO> getBeerById(int beerId);
 
     Mono<BeerDTO> createBeer(BeerDTO beerDTO);
+
+    Mono<BeerDTO> updateBeer(int beerId, BeerDTO beerDTO);
+
+    Mono<BeerDTO> patchBeer(int beerId, BeerDTO beerDTO);
+
+    Mono<BeerDTO> deleteBeer(int beerId);
 }

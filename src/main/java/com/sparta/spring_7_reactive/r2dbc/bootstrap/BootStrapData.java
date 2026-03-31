@@ -1,7 +1,9 @@
 package com.sparta.spring_7_reactive.r2dbc.bootstrap;
 
 import com.sparta.spring_7_reactive.r2dbc.domain.Beer;
+import com.sparta.spring_7_reactive.r2dbc.domain.Customer;
 import com.sparta.spring_7_reactive.r2dbc.repository.BeerRepository;
+import com.sparta.spring_7_reactive.r2dbc.repository.CustomerRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
@@ -21,13 +23,17 @@ public class BootStrapData  implements CommandLineRunner {
 
 
     private final BeerRepository beerRepository;
+    private final CustomerRepository customerRepository;
 
     @Override
     public void run(String... args) throws Exception {
         loadBeerData();
-
+        loadCustomerData();
         beerRepository.count().subscribe(count -> {
-            System.out.println("Count is: " + count);
+            System.out.println("Beer Count is: " + count);
+        });
+        customerRepository.count().subscribe(count -> {
+            System.out.println("Customer Count is: " + count);
         });
     }
 
@@ -83,7 +89,26 @@ public class BootStrapData  implements CommandLineRunner {
             IO.println("-----BEERS-----LOADED-------------------------------------------------------");
 
         });
-    }
+    };
+    private void loadCustomerData() {
+        customerRepository.count().subscribe(count -> {
+            if (count == 0) {
+                Customer customer1 = Customer.builder()
+                        .customerName("Martin compra TODOOOO")
+                        .build();
+                Customer customer2 = Customer.builder()
+                        .customerName("Freya compra corazones")
+                        .build();
+                Customer customer3 = Customer.builder()
+                        .customerName("independencia financiera compra Libertad")
+                        .build();
 
-    ;
+                customerRepository.save(customer1).subscribe();
+                customerRepository.save(customer2).subscribe();
+                customerRepository.save(customer3).subscribe();
+
+            };
+            IO.println("customers saved ");
+        });
+    };
 }

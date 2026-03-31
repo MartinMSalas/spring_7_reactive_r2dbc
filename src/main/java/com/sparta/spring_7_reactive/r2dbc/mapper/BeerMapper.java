@@ -19,7 +19,7 @@ import org.mapstruct.ReportingPolicy;
 )
 public interface BeerMapper {
 
-    Beer beerDTOToBeer(BeerDTO dto);
+    Beer beerDtoToBeer(BeerDTO dto);
 
-    BeerDTO beerToBeerDTO(Beer beer);
+    BeerDTO beerToBeerDto(Beer beer);
 }
