@@ -24,7 +24,7 @@ class BeerControllerTest {
     @Autowired
     WebTestClient webTestClient;
 
-    @Order(99)
+    @Order(98)
     @Test
     void testPostCreateBeer() {
 
@@ -36,7 +36,26 @@ class BeerControllerTest {
                 .exchange()
                 .expectStatus().isCreated()
                 .expectHeader().contentType(org.springframework.http.MediaType.APPLICATION_JSON)
+                .expectHeader().location("/api/v2/beer/4")
                 .expectBody(BeerDTO.class);
+
+    }
+
+    @Order(97)
+    @Test
+    void testPostCreateBeerBadData() {
+
+        BeerDTO beerDTO = createBeerDTO();
+        beerDTO.setBeerName("");
+        webTestClient.post().uri(BeerController.BEER_PATH)
+                .contentType(org.springframework.http.MediaType.APPLICATION_JSON)
+                .bodyValue(beerDTO)
+                //.body(Mono.just(beerDTO), BeerDTO.class)
+                .exchange()
+                .expectStatus().isBadRequest()
+                .expectHeader().contentType(org.springframework.http.MediaType.APPLICATION_JSON)
+                .expectBody(BeerDTO.class);
+
 
     }
 
@@ -48,6 +67,16 @@ class BeerControllerTest {
                 .expectStatus().isOk()
                 .expectHeader().valueEquals("Content-Type", "application/json")
                 .expectBody(BeerDTO.class);
+
+    }
+
+    @Order(5)
+    @Test
+    void testGetBeerByIdNotFound() {
+
+        webTestClient.get().uri(BeerController.BEER_PATH + BeerController.BEER_PATH_ID,555)
+                .exchange()
+                .expectStatus().isNotFound();
 
     }
 
@@ -74,15 +103,66 @@ class BeerControllerTest {
                 .expectBody(BeerDTO.class);
 
     }
+    @Order(4)
+    @Test
+    void testPutUpdateBeerBadRequest() {
+        BeerDTO beerDTO = createBeerDTO();
+        beerDTO.setBeerName("");
+        webTestClient.put().uri(BeerController.BEER_PATH + BeerController.BEER_PATH_ID,1)
+                .body(Mono.just(beerDTO), BeerDTO.class)
+                .exchange()
+                .expectStatus().isBadRequest()
+                .expectHeader().valueEquals("Content-Type", "application/json")
+                .expectBody(BeerDTO.class);
 
-    @Order(98)
+    }
+    @Order(6)
+    @Test
+    void testPutUpdateBeerNotFound() {
+        webTestClient.put().uri(BeerController.BEER_PATH + BeerController.BEER_PATH_ID,666)
+                .body(Mono.just(createBeerDTO()), BeerDTO.class)
+                .exchange()
+                .expectStatus().isNotFound();
+
+    }
+
+    @Order(7)
+    @Test
+    void testPatchUpdateBeer() {
+        webTestClient.patch().uri(BeerController.BEER_PATH + BeerController.BEER_PATH_ID,1)
+                .body(Mono.just(createBeerDTO()), BeerDTO.class)
+                .exchange()
+                .expectStatus().isOk()
+                .expectHeader().valueEquals("Content-Type", "application/json")
+                .expectHeader().location("/api/v2/beer/1")
+                .expectBody(BeerDTO.class);
+
+    }
+    @Order(8)
+    @Test
+    void testPatchUpdateBeerNotFound() {
+        webTestClient.patch().uri(BeerController.BEER_PATH + BeerController.BEER_PATH_ID,666)
+                .body(Mono.just(createBeerDTO()), BeerDTO.class)
+                .exchange()
+                .expectStatus().isNotFound();
+
+    }
+
+    @Order(99)
     @Test
     void testDeleteBeerById() {
-        webTestClient.delete().uri(BeerController.BEER_PATH + BeerController.BEER_PATH_ID,1)
+        webTestClient.delete().uri(BeerController.BEER_PATH + BeerController.BEER_PATH_ID,4)
                 .exchange()
                 .expectStatus().isOk()
                 .expectHeader().valueEquals("Content-Type", "application/json")
                 .expectBody(BeerDTO.class);
+    }
+    @Order(100)
+    @Test
+    void testDeleteBeerByIdNotFound() {
+        webTestClient.delete().uri(BeerController.BEER_PATH + BeerController.BEER_PATH_ID,4)
+                .exchange()
+                .expectStatus().isNotFound();
     }
 
     private BeerDTO createBeerDTO() {
