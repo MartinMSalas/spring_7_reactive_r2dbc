@@ -22,7 +22,7 @@ import java.time.LocalDateTime;
 @Builder
 public class BeerDTO {
 
-    private Integer beerId;
+    private String beerId;
     @NotBlank
     @Size(min = 1, max = 255)
     private String beerName;
