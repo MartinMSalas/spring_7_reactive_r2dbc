@@ -15,13 +15,13 @@ public interface BeerService {
 
     Flux<BeerDTO> listBeers();
 
-    Mono<BeerDTO> getBeerById(int beerId);
+    Mono<BeerDTO> getBeerById(String beerId);
 
     Mono<BeerDTO> createBeer(BeerDTO beerDTO);
 
-    Mono<BeerDTO> updateBeer(int beerId, BeerDTO beerDTO);
+    Mono<BeerDTO> updateBeer(String beerId, BeerDTO beerDTO);
 
-    Mono<BeerDTO> patchBeer(int beerId, BeerDTO beerDTO);
+    Mono<BeerDTO> patchBeer(String beerId, BeerDTO beerDTO);
 
-    Mono<BeerDTO> deleteBeer(int beerId);
+    Mono<BeerDTO> deleteBeer(String beerId);
 }
